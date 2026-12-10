@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colección · Mistós</title>
+  <meta name="description" content="Toda la colección Mistós: vestidos de pedimiento, invitada, madrina, novia y fiesta. Filtra por talla, color y precio.">
+  <meta name="theme-color" content="#0a0908">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="coleccion">
+  <a class="skip-link" href="#main">Ir al contenido</a>
+
+  <header class="site-head">
+    <div class="site-head__inner">
+      <a class="brand" href="index.html" aria-label="Mistós, inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <path d="M16 1.5l2.7 11.8L30.5 16l-11.8 2.7L16 30.5l-2.7-11.8L1.5 16l11.8-2.7L16 1.5Z" fill="currentColor"/>
+            <circle cx="16" cy="16" r="2" fill="#0a0908"/>
+          </svg>
+        </span>
+        <span class="brand__word">MISTÓS</span>
+      </a>
+
+      <nav class="nav" data-nav aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="coleccion.html" aria-current="page">Colección</a>
+        <a href="coleccion.html?categoria=pedimiento">Pedimientos</a>
+        <a href="index.html#atelier">Atelier</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+
+      <div class="head__actions">
+        <a class="icon-btn" href="carrito.html" data-open-bag>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5.4 8h13.2l1.1 11.2a1.5 1.5 0 0 1-1.5 1.7H5.8a1.5 1.5 0 0 1-1.5-1.7L5.4 8Z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M9.2 8V6.4a2.8 2.8 0 0 1 5.6 0V8" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <span class="cart-count" data-cart-count hidden>0</span>
+        </a>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Abrir menú">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <nav class="crumb" aria-label="Ruta de navegación">
+          <a href="index.html">Inicio</a><span>/</span><span>Colección</span>
+        </nav>
+        <div class="page-head__row">
+          <div>
+            <p class="eyebrow">Serie 2026</p>
+            <h1 data-collection-title>La colección</h1>
+            <p class="lead" style="margin-top:1rem">
+              Doce piezas, doce maneras de entrar en una sala. Todas cosidas en series
+              cortas en nuestro taller de Sevilla y listas para enviar en 24–72 h.
+            </p>
+          </div>
+          <a class="link-arrow" href="index.html#contacto">
+            Pedir cita privada
+            <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" stroke-width="1"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <section class="container" style="padding-bottom:clamp(3rem,6vw,6rem)">
+      <h2 class="sr-only">Vestidos de la colección</h2>
+      <div class="toolbar">
+        <div class="toolbar__row">
+          <div class="chips" data-chips role="group" aria-label="Filtrar por colección"></div>
+          <div class="results">
+            <span><strong data-count>12 vestidos</strong></span>
+            <button class="bag-line__remove" type="button" data-clear>Quitar filtros</button>
+          </div>
+        </div>
+        <div class="toolbar__row">
+          <label class="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M16 16l4 4" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            <input type="search" placeholder="Buscar vestido, color, tejido…" aria-label="Buscar en la colección" data-search>
+          </label>
+          <div class="toolbar__tools">
+            <span class="select">
+              <select data-size aria-label="Filtrar por talla">
+                <option value="">Todas las tallas</option>
+              </select>
+            </span>
+            <span class="select">
+              <select data-sort aria-label="Ordenar la colección">
+                <option value="destacados">Destacados</option>
+                <option value="nuevos">Novedades</option>
+                <option value="precio-asc">Precio: menor a mayor</option>
+                <option value="precio-desc">Precio: mayor a menor</option>
+                <option value="nombre">Nombre A–Z</option>
+              </select>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-products" data-grid style="margin-top:clamp(2rem,4vw,3rem)"></div>
+
+      <div class="empty" data-empty hidden>
+        <p class="eyebrow eyebrow--center" style="justify-content:center">Sin resultados</p>
+        <h2>No encontramos esa pieza</h2>
+        <p>Prueba con otra talla, otro color o mira la colección completa.</p>
+        <div class="empty__list">
+          <button class="btn btn--ghost" type="button" data-clear>Quitar filtros</button>
+          <a class="btn btn--gold" href="coleccion.html">Ver toda la colección</a>
+        </div>
+      </div>
+
+      <noscript>
+        <p style="margin-top:2rem">Activa JavaScript para ver el catálogo, o escríbenos por WhatsApp y te enviamos las piezas una a una.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <div class="foot__grid">
+        <div class="foot__brand">
+          <a class="brand" href="index.html" aria-label="Mistós, inicio">
+            <span class="brand__mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                <path d="M16 1.5l2.7 11.8L30.5 16l-11.8 2.7L16 30.5l-2.7-11.8L1.5 16l11.8-2.7L16 1.5Z" fill="currentColor"/>
+                <circle cx="16" cy="16" r="2" fill="#0a0908"/>
+              </svg>
+            </span>
+            <span class="brand__word">MISTÓS</span>
+          </a>
+          <p>Alta costura de fiesta para bodas y pedimientos gitanos. Series cortas, hechas a mano en Sevilla.</p>
+          <div class="foot__social">
+            <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.2"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg>
+            </a>
+            <a href="https://tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4v9.5a3.5 3.5 0 1 1-3.5-3.5" stroke="currentColor" stroke-width="1.3"/><path d="M14 4c.4 2.4 2 4 4.4 4.2" stroke="currentColor" stroke-width="1.3"/></svg>
+            </a>
+            <a href="https://wa.me/34600000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z" stroke="currentColor" stroke-width="1.2"/><path d="M9 9.5c.4 2.2 2.3 4.1 4.5 4.5l1-1.2 1.8.6-.4 1.7c-2.9.4-6.6-2.9-7-6l1.7-.4.6 1.8-1.2 1Z" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="foot__col">
+          <h3>Tienda</h3>
+          <ul>
+            <li><a href="coleccion.html?categoria=pedimiento">Pedimiento</a></li>
+            <li><a href="coleccion.html?categoria=invitada">Invitada</a></li>
+            <li><a href="coleccion.html?categoria=madrina">Madrina</a></li>
+            <li><a href="coleccion.html?categoria=novia">Novia</a></li>
+            <li><a href="coleccion.html?categoria=fiesta">Fiesta</a></li>
+          </ul>
+        </div>
+
+        <div class="foot__col">
+          <h3>Ayuda</h3>
+          <ul>
+            <li><a href="legal.html#envios">Envíos y devoluciones</a></li>
+            <li><a href="legal.html#tallas">Guía de tallas</a></li>
+            <li><a href="legal.html#cuidados">Cuidado de las piezas</a></li>
+            <li><a href="index.html#contacto">Cita privada</a></li>
+          </ul>
+        </div>
+
+        <div class="foot__col">
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="https://wa.me/34600000000" target="_blank" rel="noopener">+34 600 000 000</a></li>
+            <li><a href="mailto:hola@mistos.es">hola@mistos.es</a></li>
+            <li><p>C/ Sierpes 12<br>41004 Sevilla</p></li>
+            <li><p>Lun–Vie 10:00–14:00<br>17:00–20:30</p></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="foot__bottom">
+        <p>© <span data-year>2026</span> Mistós · Todos los derechos reservados.</p>
+        <nav aria-label="Legal">
+          <a href="legal.html">Aviso legal</a>
+          <a href="legal.html#privacidad">Privacidad</a>
+          <a href="legal.html#cookies">Cookies</a>
+          <span>Demostración · pedidos por WhatsApp</span>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/art.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/coleccion.js"></script>
+</body>
+</html>
