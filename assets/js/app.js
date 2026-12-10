@@ -114,14 +114,7 @@
   /* ---------------- cajón de la bolsa ---------------- */
 
   function artThumb(p, vb) {
-    return window.Art.build({
-      shape: p.shape,
-      palette: p.palette,
-      seed: p.id,
-      uid: "d" + p.id + Math.random().toString(36).slice(2, 6),
-      viewBox: vb || "70 60 260 500",
-      label: p.name
-    });
+    return media(p, { viewBox: vb || "70 60 260 500" });
   }
 
   function drawerMarkup() {
@@ -327,6 +320,54 @@
 
   /* ---------------- tarjetas y arte ---------------- */
 
+  /* Foto del vestido si existe; si el archivo falta, la web dibuja el SVG
+     de respaldo (initPhotoFallback) para que nunca quede un hueco roto. */
+  function media(p, opts) {
+    opts = opts || {};
+    var alt = opts.alt || ("Vestido " + p.name + ", " + p.color);
+    if (p.img) {
+      return (
+        '<img class="photo' + (opts.className ? " " + opts.className : "") + '"' +
+          ' src="' + p.img + '"' +
+          ' alt="' + alt + '"' +
+          ' data-photo="' + p.id + '"' +
+          ' data-shape="' + p.shape + '"' +
+          ' data-palette="' + p.palette + '"' +
+          ' data-seed="' + p.id + '"' +
+          ' loading="' + (opts.eager ? "eager" : "lazy") + '"' +
+          ' decoding="async">'
+      );
+    }
+    return window.Art.build({
+      shape: p.shape,
+      palette: p.palette,
+      seed: p.id,
+      uid: opts.uid || ("m" + p.id + Math.random().toString(36).slice(2, 8)),
+      viewBox: opts.viewBox || "0 0 400 620",
+      label: alt
+    });
+  }
+
+  function initPhotoFallback() {
+    document.addEventListener("error", function (e) {
+      var img = e.target;
+      if (!img || img.tagName !== "IMG" || !img.hasAttribute("data-photo")) return;
+      var p = D.byId(img.getAttribute("data-photo"));
+      if (!p) return;
+      var holder = document.createElement("span");
+      holder.className = "art photo-fallback";
+      holder.setAttribute("aria-label", img.getAttribute("alt") || p.name);
+      holder.innerHTML = window.Art.build({
+        shape: p.shape,
+        palette: p.palette,
+        seed: p.id,
+        uid: "f" + p.id + Math.random().toString(36).slice(2, 7),
+        label: img.getAttribute("alt") || p.name
+      });
+      if (img.parentNode) img.parentNode.replaceChild(holder, img);
+    }, true);
+  }
+
   function productCard(p, opts) {
     opts = opts || {};
     var href = "producto.html?id=" + encodeURIComponent(p.id);
@@ -336,8 +377,7 @@
       '<article class="card' + (opts.className ? " " + opts.className : "") + '" data-product="' + p.id + '">' +
         '<a class="card__media" href="' + href + '" aria-label="' + p.name + ", " + p.tagline +
           (p.badge ? ", " + p.badge : "") + ', ver vestido">' +
-          '<span class="art card__art" data-shape="' + p.shape + '" data-palette="' + p.palette +
-            '" data-seed="' + p.id + '"></span>' +
+          media(p, { className: "card__art" }) +
           badge +
           '<span class="card__peek">Ver vestido</span>' +
         "</a>" +
@@ -355,7 +395,7 @@
   }
 
   function paint(root) {
-    (root || document).querySelectorAll("[data-shape][data-palette]").forEach(function (el) {
+    (root || document).querySelectorAll("[data-shape][data-palette]:not(img)").forEach(function (el) {
       if (el.getAttribute("data-painted") === "1") return;
       el.innerHTML = window.Art.build({
         shape: el.getAttribute("data-shape"),
@@ -540,6 +580,7 @@
     initDrawer();
     initGlobalClicks();
     initForms();
+    initPhotoFallback();
     initMisc();
     sync();
 
@@ -562,6 +603,7 @@
     toast: toast,
     quickView: quickView,
     productCard: productCard,
+    media: media,
     paint: paint,
     observeReveals: observeReveals,
     whatsapp: whatsapp,

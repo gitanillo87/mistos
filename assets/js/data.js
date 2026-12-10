@@ -16,7 +16,32 @@ window.MISTOS = (function () {
     instagram: "https://instagram.com/",
     tiktok: "https://tiktok.com/",
     freeShippingFrom: 150,
-    shippingCost: 5
+    shippingCost: 5,
+
+    /* --- fotografía ---
+       Carpeta de las fotos de vestidos. Cada pieza usa <carpeta><id>.jpg
+       (se puede cambiar por pieza con la propiedad img del producto). */
+    photos: "assets/img/vestidos/",
+    photoExt: ".jpg",
+
+    /* --- vídeo de entrada (portada) ---
+       Deja src vacío ("") para desactivarlo: la web entra con la cortinilla
+       dorada en CSS, sin vídeo. El póster es la imagen que se ve mientras carga. */
+    video: {
+      src: "assets/video/entrada.mp4",
+      poster: "assets/img/entrada-poster.jpg",
+      seconds: 9
+    },
+
+    /* --- PayPal ---
+       Modo real: pega aquí el client-id de https://developer.paypal.com/dashboard/applications
+       y el botón de la bolsa cobra con PayPal Checkout (sin backend, con capture en el cliente).
+       Sin client-id: el botón abre el enlace de cobro de PayPal.me con el importe puesto. */
+    paypal: {
+      clientId: "",
+      me: "mistospago",
+      currency: "EUR"
+    }
   };
 
   var categories = [
@@ -298,6 +323,12 @@ window.MISTOS = (function () {
       care: "Limpieza en seco especializada. Incluye funda de algodón y percha."
     }
   ];
+
+  /* Cada pieza hereda su foto de la carpeta común. Una pieza puede llevar la
+     suya propia añadiendo img: "assets/img/loquesea.jpg" en su objeto. */
+  products.forEach(function (p) {
+    if (!p.img) p.img = config.photos + p.id + config.photoExt;
+  });
 
   /* ---- utilidades de datos ---- */
   function byId(id) {

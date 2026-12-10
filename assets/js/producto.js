@@ -9,9 +9,9 @@
   var size = null;
   var qty = 1;
   var views = [
-    { id: "total", label: "Completo", vb: "0 0 400 620" },
-    { id: "cuerpo", label: "Cuerpo", vb: "96 56 208 268" },
-    { id: "falda", label: "Falda", vb: "26 316 348 300" }
+    { id: "total", label: "Completo", vb: "0 0 400 620", cls: "is-total" },
+    { id: "cuerpo", label: "Cuerpo", vb: "96 56 208 268", cls: "is-cuerpo" },
+    { id: "falda", label: "Falda", vb: "26 316 348 300", cls: "is-falda" }
   ];
   var viewIndex = 0;
 
@@ -73,13 +73,13 @@
     function setMain(i) {
       viewIndex = i;
       var v = views[i];
-      main.innerHTML = window.Art.build({
-        shape: product.shape,
-        palette: product.palette,
-        seed: product.id,
-        uid: "m" + Math.random().toString(36).slice(2, 8),
+      main.className = "art pdp__stage-art " + v.cls;
+      main.innerHTML = window.App.media(product, {
+        className: "pdp__photo " + v.cls,
         viewBox: v.vb,
-        label: product.name + " · " + v.label
+        alt: product.name + " · " + v.label,
+        eager: i === 0,
+        uid: "m" + Math.random().toString(36).slice(2, 8)
       });
       thumbs.querySelectorAll("[data-view]").forEach(function (b) {
         var on = Number(b.getAttribute("data-view")) === i;
@@ -92,13 +92,11 @@
       return (
         '<button class="thumb' + (i === 0 ? " is-on" : "") + '" type="button" data-view="' + i +
         '" aria-pressed="' + (i === 0) + '">' +
-          window.Art.build({
-            shape: product.shape,
-            palette: product.palette,
-            seed: product.id,
-            uid: "t" + i + product.id,
+          window.App.media(product, {
+            className: "thumb__photo " + v.cls,
             viewBox: v.vb,
-            label: v.label
+            alt: v.label,
+            uid: "t" + i + product.id
           }) +
           '<span class="thumb__label">' + v.label + "</span>" +
         "</button>"
