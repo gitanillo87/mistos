@@ -5,6 +5,8 @@ Estática, sin backend y sin coste: HTML, CSS y JavaScript a secas. Las
 ilustraciones de los vestidos se generan con SVG, así que no hay imágenes que
 descargar ni licencias que pagar.
 
+**En vivo:** <https://gitanillo87.github.io/mistos/>
+
 - **Estilo**: negro tinta, oro viejo y tipografía editorial (Cormorant Garamond + Jost).
 - **Páginas**: portada, colección con filtros, ficha de producto, bolsa y legal.
 - **Tienda**: la bolsa se guarda en `localStorage` y el pedido se cierra por WhatsApp.
