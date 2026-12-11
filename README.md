@@ -90,7 +90,7 @@ Las fotos viven en `assets/img/vestidos/<id>.jpg`, con el mismo `id` del catálo
 
 ```js
 photos: "assets/img/vestidos/",   // "" desactiva las fotos y deja los dibujos
-photoExt: ".jpg?v=2",             // el ?v=2 evita fotos viejas en caché; súbelo al rehacerlas
+photoExt: ".jpg?v=3",             // el ?v=3 evita fotos viejas en caché; súbelo al rehacerlas
 ```
 
 - Una pieza puede llevar su propia foto: añade `img: "assets/img/otra.jpg"` en su objeto.

@@ -23,7 +23,7 @@ window.MISTOS = (function () {
        Cuando las tengas, pon "assets/img/vestidos/" y cada pieza coge
        <carpeta><id>.jpg. Una pieza puede llevar la suya con img: "...". */
     photos: "assets/img/vestidos/",
-    photoExt: ".jpg?v=2", // el ?v=2 evita que el navegador enseñe fotos viejas en caché
+    photoExt: ".jpg?v=3", // el ?v=3 evita que el navegador enseñe fotos viejas en caché
 
     /* --- vídeo de entrada (portada) ---
        Cuando tengas el clip, pon src: "assets/video/entrada.mp4" (y un póster
