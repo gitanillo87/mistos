@@ -32,6 +32,7 @@
     }
 
     document.addEventListener("mistos:bag", render);
+    bindPay();
     render();
   }
 
@@ -57,13 +58,10 @@
       return (
         '<article class="bag-line bag-line--wide" data-key="' + key + '">' +
           '<a class="bag-line__media" href="producto.html?id=' + p.id + '">' +
-            window.Art.build({
-              shape: p.shape,
-              palette: p.palette,
-              seed: p.id,
-              uid: "c" + p.id + it.size,
+            window.App.media(p, {
               viewBox: "60 40 280 560",
-              label: p.name
+              alt: p.name + ", talla " + it.size,
+              uid: "c" + p.id + it.size
             }) +
           "</a>" +
           '<div class="bag-line__body">' +
@@ -131,6 +129,158 @@
         "Nombre y apellidos:\nDirección de entrega:\nFecha del evento:";
       wa.href = window.App.whatsapp(msg);
     }
+
+    lastTotal = total;
+    paintPay(total);
+  }
+
+  /* ---------------- PayPal ---------------- */
+
+  var PP = CFG.paypal;
+  var lastTotal = 0;
+  var sdkQueue = [];
+  var mountedTotal = -1;
+
+  function bagSummary() {
+    return window.App.bag().map(function (it) {
+      var p = D.byId(it.id);
+      return p.name + " (talla " + it.size + ") ×" + it.qty;
+    }).join(", ");
+  }
+
+  function whenSdk(cb) {
+    if (window.paypal && window.paypal.Buttons) return cb();
+    sdkQueue.push(cb);
+    if (document.getElementById("paypal-sdk")) return;
+    var s = document.createElement("script");
+    s.id = "paypal-sdk";
+    s.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(PP.clientId) +
+      "&currency=" + encodeURIComponent(PP.currency) + "&intent=capture&components=buttons";
+    s.onload = function () {
+      var queue = sdkQueue.splice(0);
+      queue.forEach(function (fn) { try { fn(); } catch (e) {} });
+    };
+    s.onerror = function () {
+      window.App.toast("No se ha podido cargar PayPal. Revisa la conexión o paga por WhatsApp.");
+    };
+    document.head.appendChild(s);
+  }
+
+  function mountSdk(box, total) {
+    if (mountedTotal === total && box.childNodes.length) return;
+    mountedTotal = total;
+    whenSdk(function () {
+      box.innerHTML = "";
+      window.paypal.Buttons({
+        style: { layout: "vertical", shape: "rect", color: "gold", label: "paypal", height: 48 },
+        createOrder: function (data, actions) {
+          return actions.order.create({
+            intent: "CAPTURE",
+            purchase_units: [{
+              description: "Mistós · " + bagSummary(),
+              amount: { value: total.toFixed(2), currency_code: PP.currency }
+            }]
+          });
+        },
+        onApprove: function (data, actions) {
+          return actions.order.capture().then(function () {
+            finishOrder(data.orderID, "paypal");
+          });
+        },
+        onError: function () {
+          window.App.toast("PayPal no ha completado el pago. Puedes reintentarlo o escribirnos.");
+        }
+      }).render(box);
+    });
+  }
+
+  function paintPay(total) {
+    var link = q("[data-paypal-link]");
+    var note = q("[data-paypal-note]");
+    var sdk = q("[data-paypal-buttons]");
+    var demo = q("[data-paypal-demo]");
+    if (!link) return;
+
+    if (PP.clientId) {
+      link.hidden = true;
+      if (demo) demo.hidden = true;
+      if (sdk) {
+        sdk.hidden = false;
+        mountSdk(sdk, total);
+      }
+      if (note) note.textContent = "Pago protegido por PayPal. No guardamos los datos de tu tarjeta.";
+      return;
+    }
+
+    if (sdk) sdk.hidden = true;
+    link.hidden = false;
+
+    var real = PP.me && PP.me !== "mistospago";
+    if (demo) demo.hidden = real;
+    if (real) {
+      link.href = "https://www.paypal.me/" + encodeURIComponent(PP.me) + "/" +
+        Math.round(total) + PP.currency;
+      link.removeAttribute("data-pay-demo");
+      if (note) note.textContent = "Se abre PayPal con " + window.App.money(total) +
+        " ya puesto. Elige cómo pagar.";
+    } else {
+      link.href = "#";
+      link.setAttribute("data-pay-demo", "1");
+      if (note) note.textContent = "Modo demo: pon tu client-id o tu usuario de PayPal.me en data.js y esto cobra de verdad.";
+    }
+  }
+
+  function finishOrder(orderId, mode) {
+    var bag = window.App.bag();
+    var total = lastTotal;
+    var rows = bag.map(function (it) {
+      var p = D.byId(it.id);
+      return it.qty + "× " + p.name + " — talla " + it.size;
+    });
+    var msg =
+      "Hola Mistós, acabo de pagar el pedido " + orderId + ".\n\n" +
+      rows.join("\n") + "\n\nTotal: " + window.App.money(total) + "\n\n" +
+      "Nombre y apellidos:\nDirección de entrega:\nFecha del evento:";
+
+    window.App.clearBag();
+
+    var done = q("[data-order-done]");
+    var text = q("[data-order-text]");
+    var waLink = q("[data-order-wa]");
+    var view = q("[data-bag-view]");
+    var empty = q("[data-bag-empty]");
+    if (view) view.hidden = true;
+    if (empty) empty.hidden = true;
+    if (text) {
+      text.textContent = "Pedido " + orderId + " · " + window.App.money(total) +
+        (mode === "demo" ? " (pago simulado en modo demo)" : " cobrado con PayPal") +
+        ". Te escribimos para confirmar talla y dirección.";
+    }
+    if (waLink) waLink.href = window.App.whatsapp(msg);
+    if (done) {
+      done.hidden = false;
+      done.scrollIntoView({ block: "start", behavior: "auto" });
+    }
+    window.App.toast("Pago completado · pedido " + orderId);
+  }
+
+  function demoPay() {
+    var id = "MST-" + String(Math.floor(Math.random() * 900000) + 100000);
+    if (!window.confirm("Modo demo: simular un pago de " + window.App.money(lastTotal) + "?")) return;
+    finishOrder(id, "demo");
+  }
+
+  function bindPay() {
+    var link = q("[data-paypal-link]");
+    if (link) {
+      link.addEventListener("click", function (e) {
+        if (link.getAttribute("data-pay-demo") !== "1") return;
+        e.preventDefault();
+        demoPay();
+      });
+    }
+    var demo = q("[data-paypal-demo]");
+    if (demo) demo.addEventListener("click", demoPay);
   }
 
   if (document.readyState === "loading") {

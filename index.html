@@ -11,7 +11,10 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="Mistós — Vestidos de fiesta para bodas y pedimientos gitanos">
   <meta property="og:description" content="Alta costura de fiesta en Sevilla. Series cortas, cosidas a mano, para que nadie lleve el tuyo.">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://gitanillo87.github.io/mistos/assets/img/hero.jpg">
+  <meta property="og:image:alt" content="Dos invitadas con vestidos de fiesta en un patio sevillano de noche">
+  <meta name="twitter:image" content="https://gitanillo87.github.io/mistos/assets/img/hero.jpg">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +23,19 @@
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Ir al contenido</a>
+
+  <!-- Entrada: llegada a la fiesta. Se puede saltar con un clic o Escape. -->
+  <div class="entrada" data-entrada hidden role="dialog" aria-label="Entrada a Mistós">
+    <video class="entrada__video" muted autoplay playsinline preload="auto" aria-hidden="true"></video>
+    <span class="entrada__veil" aria-hidden="true"></span>
+    <span class="entrada__glow" aria-hidden="true"></span>
+    <div class="entrada__copy">
+      <p class="entrada__brand">MISTÓS</p>
+      <p class="entrada__line">Esta noche se entra así</p>
+      <button class="btn btn--gold" type="button" data-entrada-skip>Entrar en la fiesta</button>
+      <p class="entrada__hint">o toca la pantalla</p>
+    </div>
+  </div>
 
   <header class="site-head">
     <div class="site-head__inner">
@@ -37,6 +53,7 @@
         <a href="index.html" aria-current="page">Inicio</a>
         <a href="coleccion.html">Colección</a>
         <a href="coleccion.html?categoria=pedimiento">Pedimientos</a>
+        <a href="probador.html">Probador</a>
         <a href="index.html#atelier">Atelier</a>
         <a href="index.html#contacto">Contacto</a>
       </nav>
@@ -70,6 +87,7 @@
           </p>
           <div class="hero__actions">
             <a class="btn btn--gold" href="coleccion.html">Ver la colección</a>
+            <a class="btn btn--ghost" href="probador.html">Probar con la cámara</a>
             <a class="btn btn--ghost" href="#contacto">Pedir cita privada</a>
           </div>
           <div class="hero__stats">
@@ -82,7 +100,7 @@
         <div class="hero__art">
           <span class="hero__ring" aria-hidden="true"></span>
           <div class="hero__frame">
-            <span class="art" data-shape="flared" data-palette="dorado" data-seed="hero-portada" data-label="Vestido de pedimiento en oro viejo"></span>
+            <span class="art" data-shape="flared" data-palette="dorado" data-seed="hero-portada" data-photo="assets/img/hero.jpg?v=2" data-label="Vestido de pedimiento en oro viejo"></span>
             <span class="hero__chip hero__chip--a"><span>Hecho a mano</span>Sevilla · MMXXVI</span>
             <span class="hero__chip hero__chip--b"><span>Edición limitada</span>20 piezas</span>
           </div>
@@ -138,6 +156,49 @@
       </div>
     </section>
 
+    <!-- ============ SELLO GITANO ============ -->
+    <section class="section section--tight" id="sello">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head__text">
+            <p class="eyebrow">El sello</p>
+            <h2>Lo gitano, bien hecho</h2>
+            <p class="lead">Un pedimiento no se imita: se cose. Estos son los detalles que repetimos pieza tras pieza, sin atajos.</p>
+          </div>
+        </div>
+
+        <div class="sello">
+          <article class="sello__card reveal">
+            <span class="sello__motif sello__motif--lunares" aria-hidden="true"></span>
+            <h3>Lunares cosidos</h3>
+            <p>El lunar no es un estampado barato: va bordado o impreso en seda, con el punto justo para que se vea de cerca y no grite de lejos.</p>
+            <span class="sello__tag">Seda · gasa</span>
+          </article>
+
+          <article class="sello__card reveal" data-delay="1">
+            <span class="sello__motif sello__motif--volantes" aria-hidden="true"></span>
+            <h3>Volantes con peso</h3>
+            <p>Gasa plisada por capas y remate a mano. El vuelo se consigue con metros, no con almidón: la falda cae, gira y vuelve sola.</p>
+            <span class="sello__tag">3 a 7 m de vuelo</span>
+          </article>
+
+          <article class="sello__card reveal" data-delay="2">
+            <span class="sello__motif sello__motif--manton" aria-hidden="true"></span>
+            <h3>Mantón de Manila</h3>
+            <p>Fleco anudado a mano y borlas de seda. Se lleva sobre los hombros en la ceremonia y se recoge al primer baile. Nunca pasa de moda.</p>
+            <span class="sello__tag">Fleco a mano</span>
+          </article>
+
+          <article class="sello__card reveal" data-delay="3">
+            <span class="sello__motif sello__motif--peineta" aria-hidden="true"></span>
+            <h3>Peineta y clavel</h3>
+            <p>Tocado de nácar y clavel natural para el pedimiento; azahar para la novia. Te lo colocamos en el atelier el día de la prueba.</p>
+            <span class="sello__tag">Tocado · flor natural</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CATEGORÍAS ============ -->
     <section class="section section--tight" id="colecciones">
       <div class="container">
@@ -157,7 +218,7 @@
           <article class="cat reveal">
             <a class="cat__link" href="coleccion.html?categoria=pedimiento">
               <div class="cat__media">
-                <span class="art" data-shape="flared" data-palette="rojo" data-seed="cat-pedimiento" data-viewbox="0 36 400 275" data-label="Vestido de pedimiento rojo"></span>
+                <span class="art" data-shape="flared" data-palette="rojo" data-seed="cat-pedimiento" data-photo="assets/img/vestidos/alborea.jpg?v=2" data-viewbox="0 36 400 275" data-label="Vestido de pedimiento rojo"></span>
               </div>
               <div class="cat__cap">
                 <div>
@@ -174,7 +235,7 @@
           <article class="cat reveal" data-delay="1">
             <a class="cat__link" href="coleccion.html?categoria=novia">
               <div class="cat__media">
-                <span class="art" data-shape="aline" data-palette="marfil" data-seed="cat-novia" data-viewbox="0 36 400 275" data-label="Vestido de novia en marfil"></span>
+                <span class="art" data-shape="aline" data-palette="marfil" data-seed="cat-novia" data-photo="assets/img/vestidos/aurora.jpg?v=2" data-viewbox="0 36 400 275" data-label="Vestido de novia en marfil"></span>
               </div>
               <div class="cat__cap">
                 <div>
@@ -191,7 +252,7 @@
           <article class="cat reveal">
             <a class="cat__link" href="coleccion.html?categoria=invitada">
               <div class="cat__media">
-                <span class="art" data-shape="aline" data-palette="champan" data-seed="cat-invitada" data-label="Vestido de invitada en champán"></span>
+                <span class="art" data-shape="aline" data-palette="champan" data-seed="cat-invitada" data-photo="assets/img/vestidos/cali.jpg?v=2" data-label="Vestido de invitada en champán"></span>
               </div>
               <div class="cat__cap">
                 <div>
@@ -208,7 +269,7 @@
           <article class="cat reveal" data-delay="1">
             <a class="cat__link" href="coleccion.html?categoria=madrina">
               <div class="cat__media">
-                <span class="art" data-shape="mermaid" data-palette="negro" data-seed="cat-madrina" data-label="Vestido de madrina negro"></span>
+                <span class="art" data-shape="mermaid" data-palette="negro" data-seed="cat-madrina" data-photo="assets/img/vestidos/faraona.jpg?v=2" data-label="Vestido de madrina negro"></span>
               </div>
               <div class="cat__cap">
                 <div>
@@ -225,7 +286,7 @@
           <article class="cat reveal" data-delay="2">
             <a class="cat__link" href="coleccion.html?categoria=fiesta">
               <div class="cat__media">
-                <span class="art" data-shape="twopiece" data-palette="fucsia" data-seed="cat-fiesta" data-label="Dos piezas de fiesta en fucsia"></span>
+                <span class="art" data-shape="twopiece" data-palette="fucsia" data-seed="cat-fiesta" data-photo="assets/img/vestidos/rumba.jpg?v=2" data-label="Dos piezas de fiesta en fucsia"></span>
               </div>
               <div class="cat__cap">
                 <div>
@@ -521,6 +582,8 @@
         <div class="foot__col">
           <h3>Ayuda</h3>
           <ul>
+            <li><a href="probador.html">Probador virtual</a></li>
+            <li><a href="legal.html#pagos">Pagos y PayPal</a></li>
             <li><a href="legal.html#envios">Envíos y devoluciones</a></li>
             <li><a href="legal.html#tallas">Guía de tallas</a></li>
             <li><a href="legal.html#cuidados">Cuidado de las piezas</a></li>
@@ -554,6 +617,7 @@
   <div class="toast" data-toast role="status" aria-live="polite"></div>
 
   <script src="assets/js/data.js"></script>
+  <script src="assets/js/entrada.js"></script>
   <script src="assets/js/art.js"></script>
   <script src="assets/js/app.js"></script>
   <script>

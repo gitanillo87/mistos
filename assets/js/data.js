@@ -19,17 +19,19 @@ window.MISTOS = (function () {
     shippingCost: 5,
 
     /* --- fotografía ---
-       Carpeta de las fotos de vestidos. Cada pieza usa <carpeta><id>.jpg
-       (se puede cambiar por pieza con la propiedad img del producto). */
+       Deja photos en "" mientras no haya fotos: la web dibuja el SVG.
+       Cuando las tengas, pon "assets/img/vestidos/" y cada pieza coge
+       <carpeta><id>.jpg. Una pieza puede llevar la suya con img: "...". */
     photos: "assets/img/vestidos/",
-    photoExt: ".jpg",
+    photoExt: ".jpg?v=2", // el ?v=2 evita que el navegador enseñe fotos viejas en caché
 
     /* --- vídeo de entrada (portada) ---
-       Deja src vacío ("") para desactivarlo: la web entra con la cortinilla
-       dorada en CSS, sin vídeo. El póster es la imagen que se ve mientras carga. */
+       Cuando tengas el clip, pon src: "assets/video/entrada.mp4" (y un póster
+       en assets/img/entrada-poster.jpg). Mientras src esté vacío, la web entra
+       con la cortinilla dorada en CSS, sin pedir ningún archivo. */
     video: {
-      src: "assets/video/entrada.mp4",
-      poster: "assets/img/entrada-poster.jpg",
+      src: "",
+      poster: "",
       seconds: 9
     },
 
@@ -327,7 +329,9 @@ window.MISTOS = (function () {
   /* Cada pieza hereda su foto de la carpeta común. Una pieza puede llevar la
      suya propia añadiendo img: "assets/img/loquesea.jpg" en su objeto. */
   products.forEach(function (p) {
-    if (!p.img) p.img = config.photos + p.id + config.photoExt;
+    if (p.img === undefined) {
+      p.img = config.photos ? config.photos + p.id + config.photoExt : "";
+    }
   });
 
   /* ---- utilidades de datos ---- */

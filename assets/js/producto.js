@@ -63,6 +63,13 @@
     bindQty();
     bindAdd();
     bindWa();
+    bindTryOn();
+  }
+
+  function bindTryOn() {
+    document.querySelectorAll("[data-tryon]").forEach(function (a) {
+      a.href = "probador.html?id=" + encodeURIComponent(product.id);
+    });
   }
 
   function renderViews() {

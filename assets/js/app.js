@@ -351,18 +351,22 @@
   function initPhotoFallback() {
     document.addEventListener("error", function (e) {
       var img = e.target;
-      if (!img || img.tagName !== "IMG" || !img.hasAttribute("data-photo")) return;
-      var p = D.byId(img.getAttribute("data-photo"));
-      if (!p) return;
+      if (!img || img.tagName !== "IMG") return;
+      var p = img.hasAttribute("data-photo") ? D.byId(img.getAttribute("data-photo")) : null;
+      var shape = p ? p.shape : img.getAttribute("data-shape");
+      var palette = p ? p.palette : img.getAttribute("data-palette");
+      var seed = p ? p.id : (img.getAttribute("data-seed") || "");
+      if (!shape || !palette) return;
+      var alt = img.getAttribute("alt") || "Vestido Mistós";
       var holder = document.createElement("span");
       holder.className = "art photo-fallback";
-      holder.setAttribute("aria-label", img.getAttribute("alt") || p.name);
+      holder.setAttribute("aria-label", alt);
       holder.innerHTML = window.Art.build({
-        shape: p.shape,
-        palette: p.palette,
-        seed: p.id,
-        uid: "f" + p.id + Math.random().toString(36).slice(2, 7),
-        label: img.getAttribute("alt") || p.name
+        shape: shape,
+        palette: palette,
+        seed: seed,
+        uid: "f" + seed + Math.random().toString(36).slice(2, 7),
+        label: alt
       });
       if (img.parentNode) img.parentNode.replaceChild(holder, img);
     }, true);
@@ -395,7 +399,23 @@
   }
 
   function paint(root) {
-    (root || document).querySelectorAll("[data-shape][data-palette]:not(img)").forEach(function (el) {
+    /* Portada y categorías: foto propia si existe; si el archivo falta, el
+       error de la imagen pinta el dibujo de respaldo (initPhotoFallback).
+       Solo se usan cuando config.photos está puesto (hay fotos en la web). */
+    (root || document).querySelectorAll("[data-photo][data-shape]:not(img)").forEach(function (el) {
+      if (el.getAttribute("data-painted") === "1") return;
+      if (!D.config.photos) return;
+      el.innerHTML =
+        '<img class="photo" src="' + el.getAttribute("data-photo") + '"' +
+        ' alt="' + (el.getAttribute("data-label") || "Mistós") + '"' +
+        ' data-shape="' + el.getAttribute("data-shape") + '"' +
+        ' data-palette="' + el.getAttribute("data-palette") + '"' +
+        ' data-seed="' + (el.getAttribute("data-seed") || "") + '"' +
+        ' decoding="async">';
+      el.setAttribute("data-painted", "1");
+    });
+
+    (root || document).querySelectorAll("[data-shape][data-palette]:not(img):not([data-photo])").forEach(function (el) {
       if (el.getAttribute("data-painted") === "1") return;
       el.innerHTML = window.Art.build({
         shape: el.getAttribute("data-shape"),

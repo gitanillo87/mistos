@@ -1,0 +1,6 @@
+# Capturas y pruebas locales
+shots/
+
+# Python
+__pycache__/
+*.pyc

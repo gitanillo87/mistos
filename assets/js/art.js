@@ -153,7 +153,6 @@ window.Art = (function () {
       ')" stroke-width="1.1"/>' +
       '<path d="M70,592 L70,218 A130,130 0 0 1 330,218 L330,592" fill="none" stroke="' + GOLD +
       '" stroke-opacity="0.12" stroke-width="0.8"/>';
-
     var shadow =
       '<ellipse cx="200" cy="588" rx="148" ry="17" fill="url(#shadow-' + uid + ')" filter="url(#soft-' + uid + ')"/>';
 
@@ -218,6 +217,15 @@ window.Art = (function () {
       y = 430 + rand() * 120;
       sparkles += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' +
         (0.6 + rand() * 1.1).toFixed(2) + '" fill="' + pal.accent + '" opacity="0.5"/>';
+    }
+
+    /* plain: solo la prenda, sin fondo, sombras ni brillos. Lo usa el probador
+       virtual, que superpone el SVG a la imagen de la cámara. */
+    if (opts.plain) {
+      bg = "";
+      shadow = "";
+      sparkles = "";
+      seams = "";
     }
 
     return (

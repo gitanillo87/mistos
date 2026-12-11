@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probador virtual · Mistós</title>
+  <meta name="description" content="Pruébate los vestidos de Mistós con la cámara de tu móvil. Elige la pieza, colócala sobre ti y guarda una foto. Todo pasa en tu dispositivo.">
+  <meta name="theme-color" content="#0a0908">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="probador">
+  <a class="skip-link" href="#main">Ir al contenido</a>
+
+  <header class="site-head">
+    <div class="site-head__inner">
+      <a class="brand" href="index.html" aria-label="Mistós, inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <path d="M16 1.5l2.7 11.8L30.5 16l-11.8 2.7L16 30.5l-2.7-11.8L1.5 16l11.8-2.7L16 1.5Z" fill="currentColor"/>
+            <circle cx="16" cy="16" r="2" fill="#0a0908"/>
+          </svg>
+        </span>
+        <span class="brand__word">MISTÓS</span>
+      </a>
+
+      <nav class="nav" data-nav aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="coleccion.html">Colección</a>
+        <a href="coleccion.html?categoria=pedimiento">Pedimientos</a>
+        <a href="probador.html" aria-current="page">Probador</a>
+        <a href="index.html#atelier">Atelier</a>
+      </nav>
+
+      <div class="head__actions">
+        <a class="icon-btn" href="carrito.html" data-open-bag>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5.4 8h13.2l1.1 11.2a1.5 1.5 0 0 1-1.5 1.7H5.8a1.5 1.5 0 0 1-1.5-1.7L5.4 8Z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M9.2 8V6.4a2.8 2.8 0 0 1 5.6 0V8" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <span class="cart-count" data-cart-count hidden>0</span>
+        </a>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Abrir menú">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container" style="padding-top:calc(var(--head-h) + 26px);padding-bottom:clamp(3rem,6vw,6rem)">
+      <nav class="crumb" aria-label="Ruta de navegación">
+        <a href="index.html">Inicio</a><span>/</span><span>Probador virtual</span>
+      </nav>
+
+      <div class="page-head__row" style="margin-bottom:clamp(1.2rem,2.4vw,2rem)">
+        <div>
+          <p class="eyebrow">Antes de venir al atelier</p>
+          <h1>Probador virtual</h1>
+        </div>
+        <a class="link-arrow" href="coleccion.html">
+          Ver la colección
+          <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" stroke-width="1"/></svg>
+        </a>
+      </div>
+
+      <p class="lead" style="max-width:62ch;margin-bottom:clamp(1.4rem,2.6vw,2.2rem)">
+        Activa la cámara, elige el vestido y ajústalo hasta que caiga como caería de verdad.
+        Sirve para ver color, volumen y largo: la prueba de verdad la hacemos en el taller.
+      </p>
+
+      <div class="tryon">
+        <div class="tryon__stage" data-tryon-stage>
+          <video class="tryon__video" data-tryon-video playsinline autoplay muted aria-label="Imagen de tu cámara"></video>
+          <div class="tryon__dress" data-tryon-dress aria-hidden="true"></div>
+
+          <p class="tryon__placeholder" data-tryon-placeholder>
+            <span class="tryon__spark" aria-hidden="true">✦</span>
+            La cámara está apagada.
+            <small>Pulsa «Activar cámara» para probarte la pieza. Nada se graba ni se envía: todo ocurre en tu móvil.</small>
+          </p>
+
+          <button class="tryon__flip" type="button" data-tryon-flip hidden aria-label="Cambiar de cámara">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 8h5l1.6-2h4.8L17 8h3v11H4V8Z" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M9 13a3.2 3.2 0 1 1 6.4 0A3.2 3.2 0 0 1 9 13Z" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="tryon__panel">
+          <h2 class="tryon__title">Ajusta el vestido</h2>
+          <label class="field">
+            <span class="field__label">Vestido</span>
+            <select data-tryon-select aria-label="Elige el vestido que quieres probarte"></select>
+          </label>
+
+          <div class="tryon__ranges">
+            <label class="tryon__range">
+              <span>Tamaño</span>
+              <input type="range" min="45" max="150" step="1" value="100" data-tryon-range="size" aria-label="Tamaño del vestido">
+              <output>100 %</output>
+            </label>
+            <label class="tryon__range">
+              <span>Altura</span>
+              <input type="range" min="-35" max="35" step="1" value="0" data-tryon-range="y" aria-label="Altura del vestido">
+              <output>0 %</output>
+            </label>
+            <label class="tryon__range">
+              <span>Lado</span>
+              <input type="range" min="-30" max="30" step="1" value="0" data-tryon-range="x" aria-label="Desplazamiento lateral del vestido">
+              <output>0 %</output>
+            </label>
+            <label class="tryon__range">
+              <span>Opacidad</span>
+              <input type="range" min="40" max="100" step="1" value="100" data-tryon-range="op" aria-label="Opacidad del vestido">
+              <output>100 %</output>
+            </label>
+          </div>
+
+          <div class="tryon__actions">
+            <button class="btn btn--gold btn--full" type="button" data-tryon-start>Activar cámara</button>
+            <button class="btn btn--ghost btn--full" type="button" data-tryon-shot disabled>Hacer foto</button>
+            <button class="tryon__reset" type="button" data-tryon-reset>Centrar el vestido</button>
+          </div>
+
+          <p class="tryon__status" data-tryon-status role="status" aria-live="polite"></p>
+          <p class="tryon__privacy">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M8.5 10V7.6a3.5 3.5 0 0 1 7 0V10" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            La cámara se procesa en tu dispositivo. No subimos, grabamos ni guardamos nada.
+          </p>
+        </div>
+      </div>
+
+      <div class="tryon__tips">
+        <div><strong>1. Luz de frente</strong><span>Una ventana o una lámpara delante evita sombras raras.</span></div>
+        <div><strong>2. Cámara a la altura del pecho</strong><span>Apóyala o pide a alguien que la sujete, sin inclinar.</span></div>
+        <div><strong>3. Cuerpo entero</strong><span>Deja aire arriba y abajo: así el vestido entra completo.</span></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <div class="foot__grid">
+        <div class="foot__brand">
+          <a class="brand" href="index.html" aria-label="Mistós, inicio">
+            <span class="brand__mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                <path d="M16 1.5l2.7 11.8L30.5 16l-11.8 2.7L16 30.5l-2.7-11.8L1.5 16l11.8-2.7L16 1.5Z" fill="currentColor"/>
+                <circle cx="16" cy="16" r="2" fill="#0a0908"/>
+              </svg>
+            </span>
+            <span class="brand__word">MISTÓS</span>
+          </a>
+          <p>Alta costura de fiesta para bodas y pedimientos gitanos. Series cortas, hechas a mano en Sevilla.</p>
+          <div class="foot__social">
+            <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.2"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg>
+            </a>
+            <a href="https://tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4v9.5a3.5 3.5 0 1 1-3.5-3.5" stroke="currentColor" stroke-width="1.3"/><path d="M14 4c.4 2.4 2 4 4.4 4.2" stroke="currentColor" stroke-width="1.3"/></svg>
+            </a>
+            <a href="https://wa.me/34600000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z" stroke="currentColor" stroke-width="1.2"/><path d="M9 9.5c.4 2.2 2.3 4.1 4.5 4.5l1-1.2 1.8.6-.4 1.7c-2.9.4-6.6-2.9-7-6l1.7-.4.6 1.8-1.2 1Z" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="foot__col">
+          <h3>Tienda</h3>
+          <ul>
+            <li><a href="coleccion.html?categoria=pedimiento">Pedimiento</a></li>
+            <li><a href="coleccion.html?categoria=invitada">Invitada</a></li>
+            <li><a href="coleccion.html?categoria=madrina">Madrina</a></li>
+            <li><a href="coleccion.html?categoria=novia">Novia</a></li>
+            <li><a href="coleccion.html?categoria=fiesta">Fiesta</a></li>
+          </ul>
+        </div>
+
+        <div class="foot__col">
+          <h3>Ayuda</h3>
+          <ul>
+            <li><a href="probador.html">Probador virtual</a></li>
+            <li><a href="legal.html#envios">Envíos y devoluciones</a></li>
+            <li><a href="legal.html#tallas">Guía de tallas</a></li>
+            <li><a href="index.html#contacto">Cita privada</a></li>
+          </ul>
+        </div>
+
+        <div class="foot__col">
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="https://wa.me/34600000000" target="_blank" rel="noopener">+34 600 000 000</a></li>
+            <li><a href="mailto:hola@mistos.es">hola@mistos.es</a></li>
+            <li><p>C/ Sierpes 12<br>41004 Sevilla</p></li>
+            <li><p>Lun–Vie 10:00–14:00<br>17:00–20:30</p></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="foot__bottom">
+        <p>© <span data-year>2026</span> Mistós · Todos los derechos reservados.</p>
+        <nav aria-label="Legal">
+          <a href="legal.html">Aviso legal</a>
+          <a href="legal.html#privacidad">Privacidad</a>
+          <a href="legal.html#cookies">Cookies</a>
+          <span>Demostración · pedidos por WhatsApp</span>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/art.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/probador.js"></script>
+</body>
+</html>

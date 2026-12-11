@@ -1,15 +1,17 @@
 # MISTÓS
 
 Web de muestra para vender vestidos de fiesta (bodas y pedimientos gitanos).
-Estática, sin backend y sin coste: HTML, CSS y JavaScript a secas. Las
-ilustraciones de los vestidos se generan con SVG, así que no hay imágenes que
-descargar ni licencias que pagar.
+Estática, sin backend y sin coste: HTML, CSS y JavaScript a secas. Cada vestido
+lleva su fotografía y, si el archivo falta, la web dibuja la ilustración SVG de
+respaldo para que nunca quede un hueco roto.
 
 **En vivo:** <https://gitanillo87.github.io/mistos/>
 
 - **Estilo**: negro tinta, oro viejo y tipografía editorial (Cormorant Garamond + Jost).
-- **Páginas**: portada, colección con filtros, ficha de producto, bolsa y legal.
-- **Tienda**: la bolsa se guarda en `localStorage` y el pedido se cierra por WhatsApp.
+- **Páginas**: portada, colección con filtros, ficha de producto, probador virtual, bolsa y legal.
+- **Entrada**: un plano de llegada a la fiesta antes de la portada (vídeo o cortinilla CSS).
+- **Tienda**: la bolsa se guarda en `localStorage` y el pedido se cierra con PayPal o por WhatsApp.
+- **Probador**: cámara del móvil con el vestido superpuesto, sin subir nada a ningún servidor.
 - **Sin dependencias**: solo la tipografía se carga desde Google Fonts (se puede quitar).
 
 ---
@@ -81,13 +83,88 @@ En `assets/css/styles.css`, bloque `:root`:
 --cream: #f5efe4;     /* texto principal */
 ```
 
+### Fotos de los vestidos
+
+Las fotos viven en `assets/img/vestidos/<id>.jpg`, con el mismo `id` del catálogo
+(`alborea.jpg`, `zaida.jpg`…). El interruptor está en `data.js`:
+
+```js
+photos: "assets/img/vestidos/",   // "" desactiva las fotos y deja los dibujos
+photoExt: ".jpg?v=2",             // el ?v=2 evita fotos viejas en caché; súbelo al rehacerlas
+```
+
+- Una pieza puede llevar su propia foto: añade `img: "assets/img/otra.jpg"` en su objeto.
+- Si un archivo no existe, la web dibuja el SVG de esa pieza en su lugar (sin iconos rotos).
+- La portada usa `assets/img/hero.jpg` y las categorías reutilizan fotos del catálogo.
+
+Para rehacerlas hay un generador gratuito (Pollinations, 1 imagen cada 45 s):
+
+```bash
+python tools/gen_photos.py          # salta las que ya existen
+python tools/gen_photos.py --force  # las rehace todas
+```
+
+Las fotos actuales están generadas con IA y son de demostración: no representan
+prendas ni personas reales. Con fotografía propia, guarda los archivos con el
+mismo nombre y no hay que tocar nada más.
+
+### Vídeo de entrada
+
+La portada abre con un plano de llegada a la fiesta. Se configura en `data.js`:
+
+```js
+video: {
+  src: "assets/video/entrada.mp4",      // "" = solo cortinilla CSS
+  poster: "assets/img/entrada-poster.jpg",
+  seconds: 9                            // tope de seguridad
+}
+```
+
+- Se muestra una vez por sesión (`sessionStorage`) y se salta con un clic o `Escape`.
+- Con `prefers-reduced-motion` no se muestra nunca.
+- Si el archivo tarda o falla, entra la cortinilla dorada en CSS a los 3 segundos.
+
+Con las fotos ya en su sitio, `python tools/make_video.py` monta un clip de
+demostración (tres planos con fundido y zoom lento) usando el ffmpeg que trae
+`imageio-ffmpeg`. Para una boda real, graba tu propio plano y sustituye el archivo.
+
+### Pago con PayPal
+
+En `data.js`, bloque `paypal`:
+
+```js
+paypal: {
+  clientId: "",        // client-id de developer.paypal.com → cobra de verdad con el SDK
+  me: "mistospago",    // usuario de PayPal.me → enlace de cobro con el importe puesto
+  currency: "EUR"
+}
+```
+
+- **Con `clientId`**: la bolsa monta los botones de PayPal y cobra con `createOrder`/`capture`
+  en el navegador. Necesita que el dominio esté dado de alta en la app de PayPal.
+- **Sin `clientId` y con un `me` real**: el botón abre `paypal.me/<usuario>/<total>EUR`.
+- **Sin ninguno de los dos**: aparece el botón «Simular el pago (modo demo)», que genera un
+  pedido de prueba y lo deja listo para enviar por WhatsApp. No cobra nada.
+
+El pago por WhatsApp sigue disponible siempre, como alternativa.
+
+### Probador virtual
+
+`probador.html` pide la cámara con `getUserMedia`, muestra el vídeo en espejo y
+superpone el dibujo del vestido (SVG en modo `plain`, sin fondo). Hay controles de
+tamaño, altura, lado y opacidad, y un botón que compone una foto JPG en el propio
+dispositivo con el vestido donde lo has dejado.
+
+- Funciona por `https://` o en `localhost`; en `file://` el navegador bloquea la cámara.
+- No se sube ni se guarda ninguna imagen: todo ocurre en el navegador.
+- Sin cámara o con el permiso denegado, la página explica qué hacer y sigue siendo usable.
+
 ### Cómo se dibujan los vestidos
 
 `assets/js/art.js` compone cada ilustración con una silueta (`shape`), una paleta
-de tejido y una semilla que coloca los destellos. No hace falta ninguna imagen:
-si cambias `shape` o `palette` en `data.js`, la ficha y las tarjetas se redibujan
-solas. Para fotos reales, sustituye el bloque `.art` por un `<img>` en
-`producto.js`, `app.js` (`productCard`) y `carrito.js`.
+de tejido y una semilla que coloca los destellos. Es el respaldo cuando falta una
+foto y el vestido que se superpone en el probador (`plain: true`). Si cambias
+`shape` o `palette` en `data.js`, dibujos y fichas se redibujan solos.
 
 ---
 
@@ -117,21 +194,28 @@ actualiza esas dos rutas.
 
 ```
 mistos/
-├── index.html            Portada
+├── index.html            Portada (entrada, hero, sello gitano, categorías)
 ├── coleccion.html        Catálogo con filtros
 ├── producto.html         Ficha (?id=alborea)
-├── carrito.html          Bolsa y resumen
-├── legal.html            Aviso, privacidad, envíos, tallas
+├── probador.html         Probador virtual con cámara
+├── carrito.html          Bolsa, PayPal y resumen
+├── legal.html            Aviso, privacidad, pagos, envíos, tallas
 ├── 404.html              Página de error (autocontenida)
 ├── assets/
 │   ├── css/styles.css    Todo el diseño
-│   ├── js/data.js        Catálogo y configuración
+│   ├── js/data.js        Catálogo, fotos, vídeo y PayPal
 │   ├── js/art.js         Generador SVG de vestidos
-│   ├── js/app.js         Bolsa, cajón, ficha rápida, avisos
+│   ├── js/app.js         Bolsa, cajón, ficha rápida, fotos y avisos
 │   ├── js/coleccion.js   Filtros y orden
 │   ├── js/producto.js    Ficha de producto
-│   ├── js/carrito.js     Bolsa y checkout por WhatsApp
+│   ├── js/carrito.js     Bolsa, PayPal y checkout por WhatsApp
+│   ├── js/probador.js    Cámara y superposición del vestido
+│   ├── js/entrada.js     Entrada de la portada (vídeo o CSS)
+│   ├── img/vestidos/     Fotos del catálogo (<id>.jpg)
+│   ├── img/hero.jpg      Foto de portada
+│   ├── video/            Vídeo de entrada (opcional)
 │   └── img/favicon.svg
+├── tools/gen_photos.py   Generador de fotos de demostración
 └── README.md
 ```
 
@@ -143,18 +227,21 @@ mistos/
 - Filtros por colección y talla, búsqueda por nombre/color/tejido y orden por precio.
 - Ficha rápida (talla + añadir) sin salir del catálogo.
 - Envío gratis progresivo en la bolsa y resumen con total.
-- Checkout por WhatsApp con el pedido ya escrito.
+- Pago con PayPal (SDK o enlace PayPal.me) y checkout por WhatsApp con el pedido ya escrito.
+- Probador virtual con cámara: vestido superpuesto, controles de encaje y foto guardada en el dispositivo.
+- Entrada de portada con vídeo, saltable y una vez por sesión, con cortinilla CSS de respaldo.
+- Sello gitano en portada: lunares, volantes, mantón de Manila, peineta y clavel.
 - Navegación móvil, foco visible, `aria-*` en controles y `prefers-reduced-motion`.
-- Sin cookies, sin analítica, sin peticiones salvo Google Fonts.
-- SEO básico: títulos, descripciones y `theme-color`.
+- Sin cookies, sin analítica, sin peticiones salvo Google Fonts y PayPal (si se activa).
+- SEO básico: títulos, descripciones, `theme-color` y `sitemap.xml`.
 
 ## Pendiente si la usas de verdad
 
 - Sustituir el número de WhatsApp y los datos fiscales.
 - Revisar el texto legal con asesoramiento (RGPD/LSSI/consumo).
-- Añadir fotografía real de las piezas (hoy son ilustraciones SVG).
-- Conectar un pago real si lo necesitas: Stripe Payment Links o Shopify Buy Button
-  funcionan sin backend; la web está preparada para añadir un botón en `carrito.js`.
+- Cambiar las fotos de demostración (generadas con IA) por fotografía propia.
+- Grabar el vídeo de entrada y poner su ruta en `config.video`.
+- Activar PayPal con un `client-id` real y probar una compra en el entorno sandbox.
 
 Tipografías: [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) y
 [Jost](https://fonts.google.com/specimen/Jost), licencia SIL Open Font.
