@@ -30,8 +30,8 @@ window.MISTOS = (function () {
        en assets/img/entrada-poster.jpg). Mientras src esté vacío, la web entra
        con la cortinilla dorada en CSS, sin pedir ningún archivo. */
     video: {
-      src: "",
-      poster: "",
+      src: "assets/video/entrada.mp4",
+      poster: "assets/img/entrada-poster.jpg",
       seconds: 9
     },
 
