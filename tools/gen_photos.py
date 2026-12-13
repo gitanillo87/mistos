@@ -17,61 +17,61 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "img")
 
-# Estilo base: solo el vestido, sin modelo, hiperrealista y con el brillo de
-# Tolea's (alfombra roja, pedrería a tope, "brillibrilli").
+# Estilo base: el vestido sobre un maniquí sobrio, sin personas, con acabado
+# de foto de producto real (nada de escenas ni brillos de fantasía).
 STYLE = (
-    "hyperrealistic luxury couture product photograph of one long evening gown only, no person, no model, "
-    "no human body, no mannequin, empty dress floating on an invisible support, centered, full length, "
-    "red carpet celebrity glamour, densely hand beaded from top to bottom with crystals, rhinestones, "
-    "sequins and pearls, brilliant sparkle, ostentatious brillibrilli, Spanish gypsy wedding style, "
-    "dark charcoal seamless studio backdrop, warm golden rim light, soft deep shadows, real fabric texture, "
-    "85mm lens, shallow depth of field, high end bridal catalog, no text, no watermark, vertical portrait"
+    "hyperrealistic product photograph of a single long evening dress displayed on a simple sober tailor's mannequin, "
+    "matte charcoal linen dress form, no head, no arms, no person, no human, centered, full length, "
+    "clean minimalist studio, neutral warm grey seamless backdrop, soft diffused daylight, realistic soft shadows, "
+    "true to life fabric texture, visible weave and seams, natural colours, 85mm lens, f/8, crisp focus, "
+    "professional e-commerce catalogue, no text, no watermark, vertical portrait"
 )
 
 SHOTS = [
     ("vestidos/alborea", 768, 1152, 11,
-     "scarlet red fully beaded mermaid gown, thousands of red crystals and sequins covering the whole dress, "
-     "sweetheart corset bodice, illusion tulle, high leg slit, long train pooling on the floor, red carpet glamour"),
+     "crimson red flamenco gown with three tiers of ruffled organza, sweetheart corset bodice with fine crystal beading, "
+     "long train pooling on the floor, rich silk and organza texture"),
     ("vestidos/zaida", 768, 1152, 22,
-     "nude illusion tulle mermaid gown completely covered in gold crystals, sequins and pearls, "
-     "fitted through hips flaring at the knee, open back, long train, shimmering old gold embroidery"),
+     "old gold mermaid evening gown, hand embroidered gold thread and pearl beading on illusion tulle, "
+     "fitted through the hips and flaring at the knee, realistic metallic embroidery"),
     ("vestidos/triana", 768, 1152, 33,
-     "fuchsia pink fully sequined trumpet gown, enormous ruffled skirt trimmed with crystals, "
-     "off shoulder ruffled sleeves, fitted beaded bodice, vibrant colour, festive and extravagant"),
+     "fuchsia pink flamenco gown with a full circular skirt of layered chiffon and large ruffles, "
+     "off shoulder ruffled sleeves, fine crystal trim on the bodice, vibrant fabric"),
     ("vestidos/esmeralda", 768, 1152, 44,
-     "emerald green fully beaded mermaid gown, deep V neckline, emerald crystals and sequins all over, "
-     "high leg slit, long cathedral train, an embroidered Manila shawl with silk fringe on the shoulders"),
+     "emerald green evening gown with a deep velvet bodice and flowing chiffon skirt, long train, "
+     "an embroidered Manila shawl with silk fringe draped over the shoulders"),
     ("vestidos/cali", 768, 1152, 55,
-     "champagne nude fully beaded column gown, pearl and crystal overlay on illusion tulle, "
-     "lace cape sleeves on the shoulders, soft draping, long elegant silhouette, delicate sparkle"),
+     "champagne satin column gown with an embroidered lace cape overlay on the shoulders, "
+     "delicate pearl trim, soft draping, elegant long silhouette"),
     ("vestidos/luna", 768, 1152, 66,
-     "bronze copper fully sequined fitted gown, open back, sleek mermaid silhouette, "
-     "thousands of sequins and crystals shimmering under warm light, high leg slit"),
+     "copper bronze sequin mermaid gown with an open back, fitted silhouette, fine hand sewn sequins, subtle sheen"),
     ("vestidos/azahar", 768, 1152, 77,
-     "ivory fully beaded midi dress, short sleeves, clean waist, dense pearl and crystal embroidery, "
-     "elegant fitted silhouette, soft luminous sparkle"),
+     "ivory silk crepe A line midi dress with short sleeves, clean waist, "
+     "delicate pearl trim at the neckline, soft matte silk"),
     ("vestidos/faraona", 768, 1152, 88,
-     "black fully beaded evening gown with silver crystals and sequins, deep V neckline, long sleeves, "
-     "full skirt, regal ostentatious silhouette, dramatic sparkle"),
+     "black crepe evening gown with hand embroidered gold thread at the neckline and bodice, "
+     "full skirt, french sleeves, regal silhouette"),
     ("vestidos/dukas", 768, 1152, 99,
-     "burgundy two piece evening outfit, crepe top with a square neckline trimmed in crystals, "
-     "satin godet midi skirt, beaded waistband, rich wine red colour, elegant separates"),
+     "burgundy two piece evening outfit, crepe top with a square neckline and a satin godet midi skirt, "
+     "beaded waistband, rich wine red colour"),
     ("vestidos/rumba", 768, 1152, 111,
      "cherry red two piece flamenco party outfit, cropped top with a tie back and crystal fringe, "
-     "long sequined skirt with a high side slit, light fabric, festive and showy"),
+     "flowing chiffon skirt with a side slit"),
     ("vestidos/sombra", 768, 1152, 122,
-     "black sheer tulle mermaid gown covered in black and silver crystals, open back, short train, "
-     "layered tulle, dramatic dark couture, intense sparkle"),
+     "black tulle mermaid evening gown with beaded embroidery at the sides, open back, short train, layered sheer tulle"),
     ("vestidos/aurora", 768, 1152, 133,
-     "ivory white fully beaded bridal mermaid gown, structured corset encrusted with crystals and pearls, "
-     "long train, lace mantilla veil and orange blossom detail, Spanish gypsy bridal couture, opulent"),
+     "ivory mikado bridal wedding gown, structured corset bodice with lace and pearl detail, "
+     "full skirt with a long train, lace mantilla veil and orange blossom detail"),
     ("hero", 832, 1152, 144,
-     "two Spanish women in dramatic evening gowns, one crimson flamenco dress and one gold embroidered gown, "
-     "standing in a candlelit Andalusian courtyard at night, wrought iron arch, orange trees in pots, "
-     "warm golden light, cinematic, photorealistic, editorial, wide vertical composition"),
+     "photorealistic editorial still life of a quiet Andalusian atelier at night, a crimson flamenco wedding gown "
+     "on a simple sober tailor's mannequin in the centre, an embroidered Manila shawl with long silk fringe, "
+     "red carnations, a Spanish guitar leaning against a wooden chair, candles, whitewashed arches, deep shadows, "
+     "warm golden light, no people, no models, realistic, cinematic, vertical composition"),
     ("entrada-poster", 1024, 576, 155,
-     "cinematic film still, elegant guests in evening gowns arriving at a night party through a grand "
-     "doorway, warm golden light spilling out, dark surroundings, bokeh, photorealistic, no text"),
+     "photorealistic cinematic film still of an empty Andalusian patio at night prepared for a gypsy wedding corro, "
+     "a circle of wooden chairs and candles on the stone floor, strings of warm bulbs overhead, "
+     "a Manila shawl draped over a chair, a Spanish guitar, red carnations, whitewashed walls with arches, "
+     "warm golden light, no people, no models, realistic, 16:9 wide composition"),
 ]
 
 URL = "https://image.pollinations.ai/prompt/"

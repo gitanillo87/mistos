@@ -9,7 +9,7 @@ respaldo para que nunca quede un hueco roto.
 
 - **Estilo**: negro tinta, oro viejo y tipografía editorial (Cormorant Garamond + Jost).
 - **Páginas**: portada, colección con filtros, ficha de producto, probador virtual, bolsa y legal.
-- **Entrada**: un plano de llegada a la fiesta antes de la portada (vídeo o cortinilla CSS).
+- **Entrada**: el corro preparado para el yeli antes de la portada (vídeo o cortinilla CSS).
 - **Tienda**: la bolsa se guarda en `localStorage` y el pedido se cierra con PayPal o por WhatsApp.
 - **Probador**: cámara del móvil con el vestido superpuesto, sin subir nada a ningún servidor.
 - **Sin dependencias**: solo la tipografía se carga desde Google Fonts (se puede quitar).
@@ -90,7 +90,7 @@ Las fotos viven en `assets/img/vestidos/<id>.jpg`, con el mismo `id` del catálo
 
 ```js
 photos: "assets/img/vestidos/",   // "" desactiva las fotos y deja los dibujos
-photoExt: ".jpg?v=3",             // el ?v=3 evita fotos viejas en caché; súbelo al rehacerlas
+photoExt: ".jpg?v=4",             // el ?v=4 evita fotos viejas en caché; súbelo al rehacerlas
 ```
 
 - Una pieza puede llevar su propia foto: añade `img: "assets/img/otra.jpg"` en su objeto.
@@ -110,7 +110,8 @@ mismo nombre y no hay que tocar nada más.
 
 ### Vídeo de entrada
 
-La portada abre con un plano de llegada a la fiesta. Se configura en `data.js`:
+La portada abre con el corro preparado para el yeli: sillas en círculo, velas,
+mantón y guitarra, sin gente. Se configura en `data.js`:
 
 ```js
 video: {
@@ -125,8 +126,10 @@ video: {
 - Si el archivo tarda o falla, entra la cortinilla dorada en CSS a los 3 segundos.
 
 Con las fotos ya en su sitio, `python tools/make_video.py` monta un clip de
-demostración (tres planos con fundido y zoom lento) usando el ffmpeg que trae
-`imageio-ffmpeg`. Para una boda real, graba tu propio plano y sustituye el archivo.
+demostración (tres planos con fundido y zoom lento: el corro, el atelier y el
+vestido) usando el ffmpeg que trae `imageio-ffmpeg`. Vuelve a lanzarlo cada vez
+que rehagas `entrada-poster.jpg`, `hero.jpg` o `alborea.jpg`. Para una boda real,
+graba tu propio plano y sustituye el archivo.
 
 ### Pago con PayPal
 
@@ -240,7 +243,7 @@ mistos/
 - Sustituir el número de WhatsApp y los datos fiscales.
 - Revisar el texto legal con asesoramiento (RGPD/LSSI/consumo).
 - Cambiar las fotos de demostración (generadas con IA) por fotografía propia.
-- Grabar el vídeo de entrada y poner su ruta en `config.video`.
+- Sustituir el clip de demostración de entrada por un plano propio de un corro real.
 - Activar PayPal con un `client-id` real y probar una compra en el entorno sandbox.
 
 Tipografías: [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) y

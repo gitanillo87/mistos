@@ -16,9 +16,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SHOTS = [
-    "assets/img/entrada-poster.jpg",   # llegan los invitados
-    "assets/img/hero.jpg",             # el patio, de noche
-    "assets/img/vestidos/alborea.jpg", # el vestido
+    "assets/img/entrada-poster.jpg",   # el corro preparado, sin gente
+    "assets/img/hero.jpg",             # el atelier, de noche
+    "assets/img/vestidos/alborea.jpg", # el vestido en el maniquí
 ]
 OUT = os.path.join(ROOT, "assets", "video", "entrada.mp4")
 
