@@ -17,51 +17,57 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "img")
 
-# Estilo base: el vestido sobre un maniquí sobrio, sin personas, con acabado
-# de foto de producto real (nada de escenas ni brillos de fantasía).
+# Estilo base: vestido espectacular, mucha pedrería, foto de producto realista.
+# Sin personas/modelos: vestido vacío colgado en percha (sin cuerpo dentro).
 STYLE = (
-    "hyperrealistic product photograph of a single long evening dress displayed on a simple sober tailor's mannequin, "
-    "matte charcoal linen dress form, no head, no arms, no person, no human, centered, full length, "
-    "clean minimalist studio, neutral warm grey seamless backdrop, soft diffused daylight, realistic soft shadows, "
-    "true to life fabric texture, visible weave and seams, natural colours, 85mm lens, f/8, crisp focus, "
-    "professional e-commerce catalogue, no text, no watermark, vertical portrait"
+    "hyperrealistic professional e-commerce product photograph of a single long evening dress hanging on a simple "
+    "black velvet padded hanger from a brass hook on a plain studio wall, empty garment with no body inside, "
+    "no person, no human, no model, no mannequin, no face, no head, no arms, no skin, "
+    "centered full length, front view, extremely showy spectacular glamorous red-carpet evening dress, "
+    "densely covered in sparkling rhinestones crystals sequins and pearl beading all over the bodice and the full skirt, "
+    "heavy embellished beadwork, dazzling shine, luxurious couture, real fabric texture, "
+    "crystals catching soft studio light with brilliant sparkle, "
+    "plain warm light grey seamless studio background, soft diffused studio light, gentle natural shadow, "
+    "true to life colours, sharp focus, 85mm lens f/8, catalogue photography, no text, no watermark, vertical portrait"
 )
 
 SHOTS = [
     ("vestidos/alborea", 768, 1152, 11,
-     "crimson red flamenco gown with three tiers of ruffled organza, sweetheart corset bodice with fine crystal beading, "
-     "long train pooling on the floor, rich silk and organza texture"),
+     "crimson red flamenco ball gown, sweetheart corset bodice fully encrusted with red crystals and rhinestones, "
+     "voluminous skirt of ruffled organza tiers covered in sequins and beads, long train, dramatic spectacular"),
     ("vestidos/zaida", 768, 1152, 22,
-     "old gold mermaid evening gown, hand embroidered gold thread and pearl beading on illusion tulle, "
-     "fitted through the hips and flaring at the knee, realistic metallic embroidery"),
+     "old gold mermaid evening gown completely covered in gold crystals sequins and pearls, "
+     "fitted silhouette flaring at the knee, open back, long train, dazzling metallic sparkle"),
     ("vestidos/triana", 768, 1152, 33,
-     "fuchsia pink flamenco gown with a full circular skirt of layered chiffon and large ruffles, "
-     "off shoulder ruffled sleeves, fine crystal trim on the bodice, vibrant fabric"),
+     "fuchsia pink flamenco gown with a huge circular skirt of layered ruffles, "
+     "entire dress covered in fuchsia crystals and sequins, off shoulder ruffled sleeves, spectacular and festive"),
     ("vestidos/esmeralda", 768, 1152, 44,
-     "emerald green evening gown with a deep velvet bodice and flowing chiffon skirt, long train, "
-     "an embroidered Manila shawl with silk fringe draped over the shoulders"),
+     "emerald green mermaid gown fully covered in emerald crystals and sequins, deep V neckline, "
+     "fitted beaded skirt with a long train, an embroidered Manila shawl with silk fringe draped over the shoulders"),
     ("vestidos/cali", 768, 1152, 55,
-     "champagne satin column gown with an embroidered lace cape overlay on the shoulders, "
-     "delicate pearl trim, soft draping, elegant long silhouette"),
+     "champagne nude fully beaded column gown covered in pearls crystals and sequins from top to bottom, "
+     "lace cape sleeves, soft draping, long elegant silhouette, luminous sparkle"),
     ("vestidos/luna", 768, 1152, 66,
-     "copper bronze sequin mermaid gown with an open back, fitted silhouette, fine hand sewn sequins, subtle sheen"),
+     "copper bronze fully sequined mermaid gown, thousands of bronze sequins and crystals covering the whole dress, "
+     "open back, fitted silhouette, high slit, glamorous"),
     ("vestidos/azahar", 768, 1152, 77,
-     "ivory silk crepe A line midi dress with short sleeves, clean waist, "
-     "delicate pearl trim at the neckline, soft matte silk"),
+     "ivory fully beaded A line midi dress, dense pearl and crystal embroidery covering the whole dress, "
+     "short sleeves, clean waist, luminous and elegant sparkle"),
     ("vestidos/faraona", 768, 1152, 88,
-     "black crepe evening gown with hand embroidered gold thread at the neckline and bodice, "
-     "full skirt, french sleeves, regal silhouette"),
+     "black fully beaded evening gown covered in silver and black crystals and sequins, deep V neckline, "
+     "long sleeves, full skirt, regal dramatic sparkle"),
     ("vestidos/dukas", 768, 1152, 99,
-     "burgundy two piece evening outfit, crepe top with a square neckline and a satin godet midi skirt, "
-     "beaded waistband, rich wine red colour"),
+     "burgundy wine red two piece evening outfit, top and satin godet skirt both covered in burgundy crystals and beadwork, "
+     "square neckline, beaded waistband, rich spectacular colour"),
     ("vestidos/rumba", 768, 1152, 111,
-     "cherry red two piece flamenco party outfit, cropped top with a tie back and crystal fringe, "
-     "flowing chiffon skirt with a side slit"),
+     "cherry red flamenco party gown, fitted crystal beaded bodice and long ruffled skirt covered in sequins, "
+     "high side slit, crystal fringe, festive and showy"),
     ("vestidos/sombra", 768, 1152, 122,
-     "black tulle mermaid evening gown with beaded embroidery at the sides, open back, short train, layered sheer tulle"),
+     "black sheer tulle mermaid gown entirely covered in black and silver crystals and sequins, "
+     "open back, long train, layered tulle, dramatic dark couture sparkle"),
     ("vestidos/aurora", 768, 1152, 133,
-     "ivory mikado bridal wedding gown, structured corset bodice with lace and pearl detail, "
-     "full skirt with a long train, lace mantilla veil and orange blossom detail"),
+     "ivory white bridal mermaid gown fully encrusted with crystals pearls and silver beadwork from bodice to train, "
+     "structured corset, long cathedral train, lace mantilla veil detail, opulent gypsy bridal couture"),
     ("hero", 832, 1152, 144,
      "photorealistic editorial still life of a quiet Andalusian atelier at night, a crimson flamenco wedding gown "
      "on a simple sober tailor's mannequin in the centre, an embroidered Manila shawl with long silk fringe, "
@@ -105,6 +111,68 @@ def fetch(prompt, width, height, seed, tries=10):
     raise SystemExit("No se pudo generar la imagen: %s" % last)
 
 
+def faces_in(data):
+    """Cuenta caras (Haar). -1 si no se puede comprobar."""
+    try:
+        import cv2
+        import numpy as np
+    except Exception:                    # noqa: BLE001
+        return -1
+    img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_GRAYSCALE)
+    if img is None:
+        return -1
+    total = 0
+    for name in ("haarcascade_frontalface_default.xml", "haarcascade_profileface.xml"):
+        cas = cv2.CascadeClassifier(cv2.data.haarcascades + name)
+        if cas.empty():
+            continue
+        found = cas.detectMultiScale(img, scaleFactor=1.08, minNeighbors=7, minSize=(30, 30))
+        total += len(found)
+    return total
+
+
+_PERSON_NET = None
+
+
+def person_in(data):
+    """Detecta si hay una persona (cuerpo) grande en la imagen. -1 si no se puede."""
+    try:
+        import cv2
+        import numpy as np
+    except Exception:                    # noqa: BLE001
+        return -1
+    proto = os.path.join(ROOT, "shots", "models", "MobileNetSSD_deploy.prototxt")
+    model = os.path.join(ROOT, "shots", "models", "mobilenet_iter_73000.caffemodel")
+    if not (os.path.exists(proto) and os.path.exists(model)):
+        return faces_in(data)
+    global _PERSON_NET
+    if _PERSON_NET is None:
+        _PERSON_NET = cv2.dnn.readNetFromCaffe(proto, model)
+    img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+    if img is None:
+        return -1
+    h, w = img.shape[:2]
+    blob = cv2.dnn.blobFromImage(cv2.resize(img, (300, 300)), 0.007843, (300, 300), 127.5)
+    _PERSON_NET.setInput(blob)
+    out = _PERSON_NET.forward()
+    hits = 0
+    for i in range(out.shape[2]):
+        conf = float(out[0, 0, i, 2])
+        cls = int(out[0, 0, i, 1])
+        if conf < 0.45 or cls != 15:     # 15 = person (VOC)
+            continue
+        box = (out[0, 0, i, 3:7] * np.array([w, h, w, h])).astype(int)
+        x1, y1, x2, y2 = [int(v) for v in box]
+        area = max(0, x2 - x1) * max(0, y2 - y1)
+        if area > 0.04 * w * h:
+            hits += 1
+    # también suma caras por si el detector de persona no la pilla
+    fc = faces_in(data)
+    if fc > 0:
+        hits = max(hits, fc)
+    return hits
+
+
 def main():
     force = "--force" in sys.argv
     only = ""
@@ -123,7 +191,24 @@ def main():
         prompt = extra if name in ("hero", "entrada-poster") else extra + ", " + STYLE
         print("[%d/%d] %s …" % (i + 1, len(SHOTS), name), flush=True)
         t = time.time()
-        data = fetch(prompt, w, h, seed)
+        data = None
+        for attempt in range(3):
+            data = fetch(prompt, w, h, seed + attempt * 101)
+            faces = faces_in(data)
+            people = person_in(data)
+            # Rechazar solo si hay cara clara (modelo real). El detector de "person"
+            # da falsos positivos con maniquíes, así que no bloquea por sí solo.
+            if faces <= 0:
+                note = "sin caras"
+                if people > 0:
+                    note += " (forma humana detectada: puede ser maniquí)"
+                print("   " + note, flush=True)
+                break
+            print("   salen %d caras: se descarta y se reintenta" % faces, flush=True)
+            data = None
+            time.sleep(50)
+        if data is None:
+            raise SystemExit("Todas las pruebas traían caras: %s" % name)
         with open(path, "wb") as fh:
             fh.write(data)
         print("   ok %d KB en %.0fs" % (len(data) // 1024, time.time() - t), flush=True)
